@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F&U Monogram Section Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@400;500&family=Italiana&family=Manrope:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { font-family: Manrope, Arial, sans-serif; }
+    .fu-monogram-section { --fu-ivory:#f7f1e8; --fu-ink:#78664f; position:relative; isolation:isolate; display:flex; min-height:100svh; width:100%; justify-content:center; align-items:flex-start; overflow:hidden; padding:max(78px,13.75svh) 8px 0; border:1px solid rgba(186,169,145,.34); background-color:var(--fu-ivory); background-image:radial-gradient(rgba(140,119,95,.045) .7px,transparent 0),radial-gradient(rgba(191,213,232,.065) .8px,transparent 0),linear-gradient(180deg,rgba(255,255,255,.15),rgba(231,220,202,.1)); background-size:20px 20px,27px 27px,100% 100%; background-position:0 0,12px 12px,0 0; }
+    .fu-monogram-art { position:relative; flex:0 0 auto; width:min(90vw,460px); aspect-ratio:958/1642; animation:appear .9s cubic-bezier(.2,.72,.25,1) both; }
+    .fu-monogram-art__frame { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; user-select:none; pointer-events:none; }
+    .fu-monogram-language { position:absolute; z-index:5; top:max(16px,env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right)); display:inline-flex; align-items:center; gap:2px; padding:3px; border:1px solid rgba(200,181,155,.72); border-radius:999px; background:rgba(248,244,236,.94); box-shadow:0 2px 7px rgba(92,78,59,.08); }
+    .fu-monogram-language button { min-width:37px; min-height:29px; padding:3px 9px; border:0; border-radius:999px; background:transparent; color:#7d6a54; font:500 9px/1.1 Manrope,Arial,sans-serif; letter-spacing:.13em; cursor:pointer; }
+    .fu-monogram-language button.active { background:rgba(191,213,232,.82); color:#394a5a; }
+    .fu-monogram-copy { position:absolute; inset:31% 13% 21.5%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--fu-ink); text-align:center; animation:copy .85s .15s ease both; }
+    .tagline { margin:0; color:#78664f; font:400 clamp(22px,5.2vw,31px)/1 'Alex Brush','Segoe Script',cursive; white-space:nowrap; }
+    .divider { display:block; width:43%; max-height:48px; height:auto; margin:4.8% 0 2.5%; object-fit:contain; }
+    .initials { margin:0; color:#78664f; font:400 clamp(62px,15.4vw,86px)/.98 Italiana,'Cormorant Garamond',Georgia,serif; letter-spacing:-.065em; white-space:nowrap; }
+    .names { display:flex; flex-direction:column; align-items:center; gap:5px; margin-top:6.5%; color:#6f665a; font:500 clamp(7px,1.75vw,8.5px)/1.55 Manrope,Arial,sans-serif; letter-spacing:.19em; text-transform:uppercase; white-space:nowrap; }
+    .and { color:#9c8261; font:400 17px/1.05 'Alex Brush',cursive; letter-spacing:0; text-transform:none; }
+    .footer { display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:7.5%; color:#8a765d; font:500 7px/1.5 Manrope,Arial,sans-serif; letter-spacing:.23em; text-transform:uppercase; white-space:nowrap; }
+    .rule { display:block; width:38px; height:1px; background:rgba(189,170,141,.85); }
+    .bn .tagline, .bn .and, .bn .footer { font-family:'Noto Serif Bengali',serif; letter-spacing:.015em; text-transform:none; }
+    @keyframes appear { from{opacity:0;transform:translateY(12px) scale(.99)} to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes copy { from{opacity:0;transform:translateY(8px);filter:blur(3px)} to{opacity:1;transform:translateY(0);filter:blur(0)} }
+    @media(min-width:700px){.fu-monogram-section{padding-top:max(88px,12vh)}.fu-monogram-art{width:min(76vw,460px,calc((100svh - 110px)*.5834))}.tagline{font-size:clamp(27px,3vw,34px)}.initials{font-size:clamp(78px,8vw,96px)}}
+    @media(prefers-reduced-motion:reduce){.fu-monogram-art,.fu-monogram-copy{animation:none}}
+  </style>
+</head>
+<body>
+  <section class="fu-monogram-section" aria-label="Fahad and Sumaiya wedding monogram">
+    <div class="fu-monogram-language" role="group" aria-label="Choose language">
+      <button type="button" class="active" data-lang="EN" aria-pressed="true">EN</button>
+      <button type="button" data-lang="BN" aria-pressed="false">BN</button>
+    </div>
+    <div class="fu-monogram-art">
+      <img class="fu-monogram-art__frame" src="public/assets/fu-monogram/fu-monogram-frame.png" alt="" />
+      <div class="fu-monogram-copy">
+        <p class="tagline">Together, as one</p>
+        <img class="divider" src="public/assets/fu-monogram/fu-monogram-divider.webp" alt="" />
+        <h1 class="initials">F&U</h1>
+        <div class="names"><span>MOHD FAHAD HASSAN</span><span class="and">and</span><span>SUMAIYA AKTER UPOMA</span></div>
+        <div class="footer"><span class="rule"></span><span>Our forever begins here</span></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const copy = { EN: ['Together, as one', 'and', 'Our forever begins here'], BN: ['একসাথে, এক বন্ধনে', 'এবং', 'এখান থেকেই আমাদের চিরকালের শুরু'] };
+    document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => {
+      const lang = button.dataset.lang;
+      document.querySelectorAll('[data-lang]').forEach((item) => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
+      const copyBox = document.querySelector('.fu-monogram-copy');
+      copyBox.classList.toggle('bn', lang === 'BN');
+      copyBox.querySelector('.tagline').textContent = copy[lang][0];
+      copyBox.querySelector('.and').textContent = copy[lang][1];
+      copyBox.querySelector('.footer span:last-child').textContent = copy[lang][2];
+      document.documentElement.lang = lang === 'BN' ? 'bn' : 'en';
+    }));
+  </script>
+</body>
+</html>
